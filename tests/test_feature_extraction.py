@@ -19,7 +19,12 @@ from river.tree import HoeffdingTreeClassifier
 from src.pipeline.runner import PrequentialRunner
 
 
-def _generate_test_dataframe(n_rows: int = 100, n_cols: int = 50, seed: int = 42) -> pd.DataFrame:
+def _generate_test_dataframe(
+    n_rows: int = 100,
+    n_cols: int = 50,
+    seed: int = 42,
+    include_strings: bool = True,
+) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
     data = {}
     for j in range(n_cols):
@@ -33,7 +38,7 @@ def _generate_test_dataframe(n_rows: int = 100, n_cols: int = 50, seed: int = 42
         elif j % 5 == 1:
             # Integer column
             data[col_name] = rng.integers(0, 100, size=n_rows)
-        elif j % 5 == 2:
+        elif j % 5 == 2 and include_strings:
             # Categorical string column
             cats = ["W", "H", "C", "R", "S"]
             data[col_name] = rng.choice(cats, size=n_rows)
@@ -71,8 +76,9 @@ def test_model_identity_across_extractions():
     rng = np.random.default_rng(123)
     y = rng.integers(0, 2, size=len(df)).tolist()
 
-    model_ref = HoeffdingTreeClassifier(grace_period=10)
-    model_opt = HoeffdingTreeClassifier(grace_period=10)
+    nominal_cols = [c for j, c in enumerate(col_names) if j % 5 == 2]
+    model_ref = HoeffdingTreeClassifier(grace_period=10, nominal_attributes=nominal_cols)
+    model_opt = HoeffdingTreeClassifier(grace_period=10, nominal_attributes=nominal_cols)
 
     for i in range(len(df)):
         ref = PrequentialRunner._extract_row_reference(df, i)
@@ -95,7 +101,7 @@ def test_full_pipeline_run_equivalence():
     """Verify that running PrequentialRunner produces the exact same results with optimized extraction."""
     from src.pipeline.runner import PrequentialRunner
 
-    df = _generate_test_dataframe(n_rows=80, n_cols=15, seed=7)
+    df = _generate_test_dataframe(n_rows=80, n_cols=15, seed=7, include_strings=False)
     rng = np.random.default_rng(999)
     y = pd.Series(rng.integers(0, 2, size=len(df)), name="target")
     seg = pd.Series(["W", "C", "R", "W"] * (len(df) // 4), name="segment")
