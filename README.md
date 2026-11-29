@@ -1,66 +1,51 @@
-# Adaptive Low-Latency Fraud Detection in Streaming Financial Systems with LLM-Augmented Explainability
+# Segment-Aware Adaptation under Concept Drift in Streaming Financial Fraud Detection
+
+*(Provisional Working Title: "Segment-Aware Adaptation under Concept Drift: Isolating Model Replacement Effects and Minority-Class Sufficiency in Streaming Fraud Detection")*
 
 ## Project Overview
-This repository contains the infrastructure, experimental framework, and codebase for an M.Tech research thesis focusing on fraud detection in streaming transactional environments. The research addresses the challenges of detecting fraudulent transactions in real-time under non-stationary conditions (concept drift) and providing human-interpretable, natural-language explanations for model decisions.
+This repository contains the **local, script-based Python pipeline**, adaptation policies, drift-injection infrastructure, and verified benchmark artifacts for an M.Tech thesis (Candidate: Parminder Singh, Target Completion: April 2027) investigating **model adaptation and retraining policies for streaming financial fraud detection under concept drift**.
 
-## Research Objective
-The primary objective of this thesis is to develop, evaluate, and benchmark adaptive learning algorithms and retraining policies for fraud detection in credit card and online payment transaction streams. Specifically, this work aims to:
-- Identify and adapt to concept drift (e.g., evolving fraud patterns and legitimate consumer behaviour shifts) in real-time streaming contexts.
-- Benchmark adaptive retraining mechanisms against static models and traditional batch retraining strategies.
-- Maintain low latency processing required for streaming financial systems.
-- Augment model transparency by generating SHAP-based feature importance attributions translated into context-aware natural language explanations using Large Language Models (LLMs).
+The research focuses on a single, unified scientific contribution—backed by a complete thesis dissertation and **one solid, publication-grade research paper**—that:
+1. Factorially separates **categorical segmentation** (`ProductCD` in IEEE-CIS) from **sliding-window model replacement** (`retrain_window`).
+2. Audits **cross-segment score calibration** and within-segment discrimination under severe class imbalance.
+3. Tests whether **recent minority-class sufficiency ($N_{\text{pos}}$)** explains harmful replacements and conditionally justifies a bounded gated-replacement policy (`P4`).
+4. Validates robustness under **controlled synthetic drift regimes** (`Sudden`, `Gradual`, `Recurring`, `Localized`) and established adaptive baselines (`HAT`).
 
-## Current Project Status
-- **Project Status:** 🚧 In Progress
-- **Note:** This repository is being developed incrementally as part of the thesis research. Features, experiments, and documentation will be added progressively as each research phase is completed.
+## Execution Philosophy: Local CPU, Script-First & Thermal-Safe
+- **No Notebooks / No Kaggle:** All experiments, diagnostics, and analyses are executed via reproducible Python CLI scripts under `scripts/` and `src/`.
+- **Hardware-Safe Chunked Execution:** Designed for local CPU execution (8-core / 8 GB RAM class hardware) using single-process sequential runs (`n_jobs=1`), explicit garbage collection, resumable manifests (`ExperimentManifest`), and configurable cooldown pauses between runs to prevent thermal throttling.
 
 ## Repository Structure
 ```text
-project_root/
-├── .editorconfig         # Editor configuration for coding style
-├── .env.example          # Environment variables template
-├── .gitignore            # Git exclusion rules
-├── LICENSE               # MIT License
-├── pyproject.toml        # Tooling configurations (black, isort, pytest)
-├── requirements.txt      # Infrastructure & development dependencies
-├── configs/              # Model and pipeline configuration files (JSON/YAML)
-├── datasets/             # Raw transactional datasets (git-ignored)
-├── docs/                 # Research, architecture, and meeting documentation
-├── experiments/          # Saved experimental configurations and results
-├── kaggle_artifacts/     # Staging area for downloaded Kaggle run archives (git-ignored)
-├── logs/                 # Operational and training log outputs
-├── models/               # Serialized model checkpoints and artifacts
-├── notebooks/            # Jupyter Notebooks for exploratory analysis and prototyping
-├── outputs/              # Subdirectories for visual, tabular, and metric outputs
-│   ├── checkpoints/      # Model weight checkpoints
-│   ├── figures/          # Generated plots and figures
-│   ├── metrics/          # Performance evaluation logs (JSON/YAML)
-│   └── tables/           # Generated tables (CSV/LaTeX)
-├── reports/              # Drafts, notes, and figures for academic publications
-├── scripts/              # Command-line scripts for batch executions
-├── src/                  # Main Python source codebase
-│   ├── adaptation/       # Retraining policies, incremental learning pipelines
-│   ├── data/             # Batch and stream data ingestion/processing pipelines
-│   ├── drift/            # Concept drift and covariate shift detectors
-│   ├── evaluation/       # Evaluation metrics, performance trackers
-│   ├── explainability/   # Model explanation modules (SHAP, LLM translation)
-│   ├── models/           # Offline/online fraud detection model architectures
-│   ├── streaming/        # Streaming transaction replay engines
-│   ├── utils/            # Shared utilities (logging, configuration loaders)
-│   └── visualization/    # Shared plotting and dashboard utilities
-└── tests/                # Unit and integration test suites
+Thesis/
+├── .github/workflows/    # CI configuration
+├── configs/              # Experiment YAML configurations (e.g., e3_regimes.yaml)
+├── datasets/             # Local datasets (git-ignored: IEEE-CIS, PaySim, ULB)
+├── docs/internal/        # Private working research docs & history (git-ignored)
+├── experiments/          # Experiment artifacts & configs
+├── logs/                 # Execution logs
+├── models/               # Serialized model checkpoints
+├── outputs/              # Checkpoints, metrics, tables, and figures
+├── reports/              # Paper & thesis draft outputs
+├── scripts/              # Terminal-based CLI experiment & analysis runners
+├── src/                  # Core Python modules (data, streaming, models, drift, adaptation, evaluation, pipeline)
+└── tests/                # Pytest unit & integration test suite (182 tests passing)
 ```
 
-## Technology Stack
-- **Core Language:** Python 3.12+ (tested on Python 3.12)
-- **Data & Streaming:** Pandas, NumPy, Scikit-Learn, River (online learning and streaming drift detection)
-- **Machine Learning Models:** Hoeffding Tree & Adaptive Random Forest (via River), LightGBM (offline reference)
-- **Explainability:** SHAP (SHapley Additive exPlanations)
-- **LLM Integration:** Hugging Face Transformers / API (for grounded narrative translation)
-- **Testing & Quality Assurance:** Pytest, Black, Isort, Flake8, GitHub Actions CI
+## Setup & Verification
+- **Python Environment:** Python 3.12+ (`.venv`), River, Scikit-Learn, Pandas, NumPy, PyYAML, Psutil, Pytest.
+- **Run Test Suite:**
+  ```powershell
+  .venv\Scripts\python.exe -m pytest
+  ```
+- **Core Pipeline Modules:**
+  - `src/pipeline/runner.py` (`PrequentialRunner`)
+  - `src/adaptation/policy.py` (`PolicyManager`: `P0`–`P3`, `M3 no_swap`)
+  - `src/adaptation/retrainer.py` (`RetrainingEngine`)
+  - `src/drift/monitor.py` & `src/drift/injection.py`
+  - `src/evaluation/metrics.py`, `src/evaluation/event_metrics.py`, `src/evaluation/statistics.py`
 
-## Dataset Overview
-The project will explore adaptive fraud detection across three benchmark transactional datasets:
-1. **IEEE-CIS Fraud Detection Dataset** (`ieee-fraud-detection`)
-2. **PaySim Mobile Money Simulator Dataset** (`paysim`)
-3. **ULB Credit Card Fraud Detection Dataset** (`ulb`)
+## Datasets
+1. **IEEE-CIS Fraud Detection** (Primary benchmark: 590,540 train rows, `88,581` warmup / `501,959` evaluation stream, `ProductCD` segments).
+2. **PaySim** (Available locally for bounded robustness validation).
+3. **ULB Credit Card Fraud** (Available locally for fast smoke-testing).
