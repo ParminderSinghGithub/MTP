@@ -184,3 +184,38 @@ class HoeffdingTreeLearner:
             f"delta={self._delta})"
         )
 
+
+class HoeffdingAdaptiveTreeLearner(HoeffdingTreeLearner):
+    """Thin wrapper around ``river.tree.HoeffdingAdaptiveTreeClassifier``.
+
+    Used as the established internally-adaptive baseline (Stage 5 / RQ4)
+    that performs node-level ADWIN monitoring and alternate-tree switching
+    without external ``retrain_window`` replacement.
+    """
+
+    def __init__(
+        self,
+        grace_period: int = 200,
+        delta: float = 1e-7,
+        seed: Optional[int] = 42,
+        **kwargs: Any,
+    ) -> None:
+        self._seed = seed
+        super().__init__(grace_period=grace_period, delta=delta, **kwargs)
+
+    def _build_model(self) -> Any:
+        from river.tree import HoeffdingAdaptiveTreeClassifier  # type: ignore[import]
+
+        return HoeffdingAdaptiveTreeClassifier(
+            grace_period=self._grace_period,
+            delta=self._delta,
+            seed=self._seed,
+            **self._extra_kwargs,
+        )
+
+    def __repr__(self) -> str:  # pragma: no cover
+        return (
+            f"HoeffdingAdaptiveTreeLearner(grace_period={self._grace_period}, "
+            f"delta={self._delta}, seed={self._seed})"
+        )
+
