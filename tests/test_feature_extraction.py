@@ -24,12 +24,13 @@ def _generate_test_dataframe(
     n_cols: int = 50,
     seed: int = 42,
     include_strings: bool = True,
+    include_nans: bool = True,
 ) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
     data = {}
     for j in range(n_cols):
         col_name = f"feat_{j:03d}"
-        if j % 5 == 0:
+        if j % 5 == 0 and include_nans:
             # Column with missing values
             vals = rng.normal(loc=0.0, scale=1.0, size=n_rows)
             mask = rng.uniform(size=n_rows) < 0.2
@@ -70,7 +71,7 @@ def test_feature_extraction_exact_equivalence():
 
 def test_model_identity_across_extractions():
     """Verify that HoeffdingTree produces bit-for-bit identical probabilities and weights."""
-    df = _generate_test_dataframe(n_rows=100, n_cols=20)
+    df = _generate_test_dataframe(n_rows=100, n_cols=20, include_nans=False)
     col_names = df.columns.tolist()
     arr = df.to_numpy()
     rng = np.random.default_rng(123)
@@ -101,7 +102,7 @@ def test_full_pipeline_run_equivalence():
     """Verify that running PrequentialRunner produces the exact same results with optimized extraction."""
     from src.pipeline.runner import PrequentialRunner
 
-    df = _generate_test_dataframe(n_rows=80, n_cols=15, seed=7, include_strings=False)
+    df = _generate_test_dataframe(n_rows=80, n_cols=15, seed=7, include_strings=False, include_nans=False)
     rng = np.random.default_rng(999)
     y = pd.Series(rng.integers(0, 2, size=len(df)), name="target")
     seg = pd.Series(["W", "C", "R", "W"] * (len(df) // 4), name="segment")

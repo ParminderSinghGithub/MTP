@@ -22,11 +22,7 @@ Thesis/
 ├── configs/              # Experiment YAML configurations (e.g., e3_regimes.yaml)
 ├── datasets/             # Local datasets (git-ignored: IEEE-CIS, PaySim, ULB)
 ├── docs/internal/        # Private working research docs & history (git-ignored)
-├── experiments/          # Experiment artifacts & configs
-├── logs/                 # Execution logs
-├── models/               # Serialized model checkpoints
-├── outputs/              # Checkpoints, metrics, tables, and figures
-├── reports/              # Paper & thesis draft outputs
+├── outputs/              # Checkpoints, metrics, tables, figures, and history/
 ├── scripts/              # Terminal-based CLI experiment & analysis runners
 ├── src/                  # Core Python modules (data, streaming, models, drift, adaptation, evaluation, pipeline)
 └── tests/                # Pytest unit & integration test suite (182 tests passing)

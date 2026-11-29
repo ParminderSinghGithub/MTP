@@ -179,6 +179,7 @@ outputs/tables/**/*.csv
 outputs/tables/**/*.tex
 outputs/tables/**/*.md
 outputs/metrics/**/*.json
+outputs/history/
 outputs/*.zip
 
 
