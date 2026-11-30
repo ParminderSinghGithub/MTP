@@ -48,7 +48,7 @@ from src.evaluation.metrics import StreamingMetricsTracker
 from src.models.base_learner import HoeffdingAdaptiveTreeLearner
 from src.pipeline.runner import PrequentialRunner
 
-OUT_DIR = ROOT / "outputs" / "metrics" / "stage8_e3"
+OUT_DIR = ROOT / "outputs" / "metrics" / "controlled_drift"
 TABLES_DIR = ROOT / "outputs" / "tables"
 
 DEFAULT_FEATURE_PAIRS = [("C1", "C2"), ("C3", "C4"), ("card1", "card2")]
@@ -202,7 +202,7 @@ def consolidate_results() -> None:
             row["seg_c_full_pr_auc"] = sc["full_stream_pr_auc"]
         rows.append(row)
     TABLES_DIR.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(rows).to_csv(TABLES_DIR / "stage8_e3_all_runs.csv", index=False)
+    pd.DataFrame(rows).to_csv(TABLES_DIR / "controlled_drift_all_runs.csv", index=False)
 
 
 def main() -> None:

@@ -43,15 +43,41 @@ def main() -> None:
         "policy_tag", "label", "pooled_pr_auc", "sample_weighted_pr_auc",
         "pos_weighted_pr_auc", "pooled_roc_auc", "pooled_brier", "pooled_ece_10bin",
     ]
-    agg_df[cols].to_csv(TABLES_DIR / "stage5_factorial_summary.csv", index=False)
-    agg_df[cols].to_markdown(TABLES_DIR / "stage5_factorial_summary.md", index=False, floatfmt=".5f")
-    agg_df[cols].to_latex(TABLES_DIR / "stage5_factorial_summary.tex", index=False, float_format="%.5f")
+    agg_df[cols].to_csv(TABLES_DIR / "factorial_summary.csv", index=False)
+    agg_df[cols].to_markdown(TABLES_DIR / "factorial_summary.md", index=False, floatfmt=".5f")
+    agg_df[cols].to_latex(TABLES_DIR / "factorial_summary.tex", index=False, float_format="%.5f")
 
     # Pivot per-segment PR-AUC table
     piv = seg_df.pivot(index="policy_tag", columns="segment", values="pr_auc").loc[ORDER]
-    piv.to_csv(TABLES_DIR / "stage5_per_segment_prauc.csv")
-    piv.to_markdown(TABLES_DIR / "stage5_per_segment_prauc.md", floatfmt=".4f")
-    piv.to_latex(TABLES_DIR / "stage5_per_segment_prauc.tex", float_format="%.4f")
+    piv.to_csv(TABLES_DIR / "per_segment_prauc.csv")
+    piv.to_markdown(TABLES_DIR / "per_segment_prauc.md", floatfmt=".4f")
+    piv.to_latex(TABLES_DIR / "per_segment_prauc.tex", float_format="%.4f")
+
+    # Per-segment calibration & operational summary tables (LaTeX + MD)
+    seg_cols = [
+        "policy_tag", "segment", "n_samples", "n_fraud", "base_rate",
+        "mean_pred_prob", "pr_auc", "roc_auc", "brier", "ece_10bin",
+    ]
+    seg_df[seg_cols].to_markdown(TABLES_DIR / "per_segment_calibration.md", index=False, floatfmt=".4f")
+    seg_df[seg_cols].to_latex(TABLES_DIR / "per_segment_calibration.tex", index=False, float_format="%.4f")
+
+    op_rows = []
+    for tag in ORDER:
+        with open(METRICS_DIR / f"pilot_ecal_{tag}.json", "r", encoding="utf-8") as f:
+            d = json.load(f)
+        op_rows.append({
+            "policy_tag": tag,
+            "label": LABELS[tag],
+            "wall_time_s": d.get("wall_time_s"),
+            "throughput_tx_per_s": round(d["n_stream"] / d["wall_time_s"], 1) if d.get("wall_time_s") else None,
+            "latency_p50_ms": d.get("latency_p50_ms"),
+            "latency_p95_ms": d.get("latency_p95_ms"),
+            "n_drift_triggers": d.get("n_drift_triggers"),
+        })
+    op_df = pd.DataFrame(op_rows)
+    op_df.to_csv(TABLES_DIR / "natural_stream_operational_summary.csv", index=False)
+    op_df.to_markdown(TABLES_DIR / "natural_stream_operational_summary.md", index=False, floatfmt=".4f")
+    op_df.to_latex(TABLES_DIR / "natural_stream_operational_summary.tex", index=False, float_format="%.4f")
 
     # Figure 1: Pooled vs Sample-Wtd vs Pos-Wtd PR-AUC
     plt.rcParams.update({"font.size": 10, "figure.dpi": 200})
