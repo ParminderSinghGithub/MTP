@@ -1,9 +1,9 @@
 """
-Stage 8 Controlled Synthetic Drift (E3/E4) Runner (Local CPU, Chunked & Resumable).
+Controlled Synthetic Drift (E3/E4) Runner (Local CPU, Chunked & Resumable).
 
 Evaluates P0, P2, P3_noswap, P3, and HAT across controlled exogenous drift
 regimes (sudden, gradual, recurring, localized) on IEEE-CIS (88,581 warmup +
-100,000 stream transactions, t_drift=25,000).
+60,000 stream transactions, t_drift=25,000).
 
 Hardware Safety:
   - Single-thread execution (OMP/OPENBLAS/MKL=1)
@@ -12,7 +12,7 @@ Hardware Safety:
   - Calls gc.collect() and optional --cooldown-s pause between jobs
 
 Usage:
-  .venv\\Scripts\\python.exe scripts/run_stage8_drift.py --regime sudden --policies P0 P2 P3_noswap P3 HAT --seeds 42 101 123 --cooldown-s 10
+  .venv\\Scripts\\python.exe scripts/run_controlled_drift.py --regimes sudden --policies P0 P2 P3_noswap P3 HAT --seeds 42 --cooldown-s 15
 """
 
 from __future__ import annotations
@@ -206,7 +206,7 @@ def consolidate_results() -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Stage 8 Controlled Drift (E3/E4) Runner")
+    parser = argparse.ArgumentParser(description="Controlled Drift (E3/E4) Runner")
     parser.add_argument("--regimes", nargs="+", default=["sudden"], choices=["sudden", "gradual", "recurring", "localized"])
     parser.add_argument("--policies", nargs="+", default=["P0", "P2", "P3_noswap", "P3", "HAT"])
     parser.add_argument("--seeds", nargs="+", type=int, default=[42, 101, 123])
@@ -219,7 +219,7 @@ def main() -> None:
     warmup_size = 88_581
     total_rows = warmup_size + args.stream_limit
 
-    print(f"[Stage 8] Loading IEEE-CIS slice (warmup={warmup_size}, stream={args.stream_limit})...")
+    print(f"[Controlled Drift] Loading IEEE-CIS slice (warmup={warmup_size}, stream={args.stream_limit})...")
     preproc_path = ROOT / "outputs" / "checkpoints" / "streaming_preprocessor_ieee_cis.json"
     with open(preproc_path, "r", encoding="utf-8") as f:
         preproc = StreamingPreprocessor.from_dict(json.load(f))
@@ -251,7 +251,7 @@ def main() -> None:
             time.sleep(args.cooldown_s)
 
     consolidate_results()
-    print("[Stage 8] Chunk complete.")
+    print("[Controlled Drift] Chunk complete.")
 
 
 if __name__ == "__main__":

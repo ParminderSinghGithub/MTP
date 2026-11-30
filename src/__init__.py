@@ -1,3 +1,3 @@
 """
-Adaptive Fraud Detection streaming and explainability repository.
+Adaptive Fraud Detection streaming and concept drift adaptation repository.
 """

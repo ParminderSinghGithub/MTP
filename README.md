@@ -25,7 +25,7 @@ Thesis/
 ├── outputs/              # Checkpoints, metrics, tables, figures, and history/
 ├── scripts/              # Terminal-based CLI experiment & analysis runners
 ├── src/                  # Core Python modules (data, streaming, models, drift, adaptation, evaluation, pipeline)
-└── tests/                # Pytest unit & integration test suite (182 tests passing)
+└── tests/                # Pytest unit & integration test suite (183 tests passing)
 ```
 
 ## Setup & Verification
@@ -34,7 +34,12 @@ Thesis/
   ```powershell
   .venv\Scripts\python.exe -m pytest
   ```
-- **Core Pipeline Modules:**
+- **CLI Experiment & Artifact Scripts (`scripts/`):**
+  - `scripts/run_pilot_audit.py` — Event-level mechanism (`--mode event-audit`) & cross-segment calibration (`--mode calibration-audit`)
+  - `scripts/run_factorial_baselines.py` — Size-matched random partition (`Placebo_noswap`) & `HAT` baselines
+  - `scripts/run_controlled_drift.py` — Controlled synthetic drift (`sudden`, `gradual`, `recurring`, `localized`)
+  - `scripts/generate_factorial_artifacts.py` & `scripts/generate_drift_artifacts.py` — Publication tables (CSV/MD/LaTeX) & figures
+- **Core Pipeline Modules (`src/`):**
   - `src/pipeline/runner.py` (`PrequentialRunner`)
   - `src/adaptation/policy.py` (`PolicyManager`: `P0`–`P3`, `M3 no_swap`)
   - `src/adaptation/retrainer.py` (`RetrainingEngine`)

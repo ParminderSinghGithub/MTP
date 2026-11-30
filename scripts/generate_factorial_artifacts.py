@@ -1,6 +1,6 @@
 """
 Generate publication-grade tables (CSV, MD, LaTeX) and figures (PNG)
-for Stage 3-5 Factorial Decomposition & Calibration Audit.
+for Factorial Decomposition & Calibration Audit.
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ def main() -> None:
     agg_df = agg_df.sort_values("order").drop(columns=["order"]).reset_index(drop=True)
     agg_df["label"] = agg_df["policy_tag"].map(LABELS)
 
-    # Save clean Stage 5 summary tables
+    # Save clean factorial summary tables
     cols = [
         "policy_tag", "label", "pooled_pr_auc", "sample_weighted_pr_auc",
         "pos_weighted_pr_auc", "pooled_roc_auc", "pooled_brier", "pooled_ece_10bin",
@@ -121,7 +121,7 @@ def main() -> None:
     fig.savefig(FIGURES_DIR / "fig3_event_delta_ap_comparison.png")
     plt.close(fig)
 
-    print("Generated Stage 5 tables and 3 figures successfully.")
+    print("Generated factorial tables and 3 figures successfully.")
 
 
 if __name__ == "__main__":

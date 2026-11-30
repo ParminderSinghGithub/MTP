@@ -1,6 +1,6 @@
 """
 Generate publication-grade tables (CSV, MD, LaTeX) and figures (PNG)
-for Stage 8 Controlled Synthetic Drift (E3/E4).
+for Controlled Synthetic Drift (E3/E4).
 """
 
 from __future__ import annotations
@@ -100,7 +100,7 @@ def main() -> None:
     fig.savefig(FIGURES_DIR / "fig5_e3_retrain_cost_vs_prauc.png")
     plt.close(fig)
 
-    print("Generated Stage 8 tables and 2 figures successfully.")
+    print("Generated controlled drift tables and 2 figures successfully.")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 """
-Stage 5 Factorial Controls & Adaptive Baseline Runner (Local CPU, Sequential).
+Factorial Controls & Adaptive Baseline Runner (Local CPU, Sequential).
 
 Runs ONE configuration at a time on IEEE-CIS (88,581 warmup / 501,959 stream):
   - Placebo_noswap: P3 with no_swap=True and a size-distribution-matched
@@ -9,8 +9,8 @@ Runs ONE configuration at a time on IEEE-CIS (88,581 warmup / 501,959 stream):
                     delta=1e-7, seed=42) in incremental P0 mode.
 
 Usage:
-  .venv\\Scripts\\python.exe scripts/run_stage5_factorial.py --policy Placebo_noswap
-  .venv\\Scripts\\python.exe scripts/run_stage5_factorial.py --policy HAT
+  .venv\\Scripts\\python.exe scripts/run_factorial_baselines.py --policy Placebo_noswap
+  .venv\\Scripts\\python.exe scripts/run_factorial_baselines.py --policy HAT
 """
 
 from __future__ import annotations
@@ -142,7 +142,7 @@ def evaluate_and_save(
     with open(out_dir / f"pilot_ecal_{policy_tag}.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
 
-    # Consolidate all pilot_ecal_*.json into unified Stage 4+5 tables
+    # Consolidate all pilot_ecal_*.json into unified factorial tables
     files = sorted(glob.glob(str(out_dir / "pilot_ecal_*.json")))
     all_seg_rows: List[Dict[str, Any]] = []
     agg_rows: List[Dict[str, Any]] = []
@@ -170,8 +170,8 @@ def evaluate_and_save(
     )
 
 
-def run_stage5(policy_tag: str) -> None:
-    print(f"[Stage 5] Running {policy_tag} (sequential, single-thread)...")
+def run_factorial_baseline(policy_tag: str) -> None:
+    print(f"[Factorial Baselines] Running {policy_tag} (sequential, single-thread)...")
     t0 = time.perf_counter()
 
     preproc_path = ROOT / "outputs" / "checkpoints" / "streaming_preprocessor_ieee_cis.json"
@@ -255,10 +255,10 @@ def run_stage5(policy_tag: str) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Stage 5 Factorial Controls & HAT Baseline")
+    parser = argparse.ArgumentParser(description="Factorial Controls & HAT Baseline")
     parser.add_argument("--policy", required=True, choices=["Placebo_noswap", "HAT"])
     args = parser.parse_args()
-    run_stage5(args.policy)
+    run_factorial_baseline(args.policy)
 
 
 if __name__ == "__main__":

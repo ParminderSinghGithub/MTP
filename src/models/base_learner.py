@@ -188,7 +188,7 @@ class HoeffdingTreeLearner:
 class HoeffdingAdaptiveTreeLearner(HoeffdingTreeLearner):
     """Thin wrapper around ``river.tree.HoeffdingAdaptiveTreeClassifier``.
 
-    Used as the established internally-adaptive baseline (Stage 5 / RQ4)
+    Used as the established internally-adaptive baseline (RQ4)
     that performs node-level ADWIN monitoring and alternate-tree switching
     without external ``retrain_window`` replacement.
     """

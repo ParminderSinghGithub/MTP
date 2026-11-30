@@ -1,10 +1,10 @@
-"""Unit tests for Stage 5 components: HoeffdingAdaptiveTreeLearner and placebo partition."""
+"""Unit tests for factorial baseline components: HoeffdingAdaptiveTreeLearner and placebo partition."""
 
 import numpy as np
 import pandas as pd
 
 from src.models.base_learner import HoeffdingAdaptiveTreeLearner
-from scripts.run_stage5_factorial import make_size_matched_placebo_segments
+from scripts.run_factorial_baselines import make_size_matched_placebo_segments
 
 
 def test_hat_learner_interface_and_determinism():

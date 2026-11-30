@@ -1,5 +1,5 @@
 """
-Stage 3-4 Pilot Audit Script (Local CPU, Sequential, Memory-Safe).
+Event-Level Mechanism & Cross-Segment Calibration Audit Script (Local CPU, Sequential).
 
 Modes:
   1. event-audit:
@@ -139,11 +139,11 @@ def _compute_segment_filtered_delta_ap(
 
 
 # ---------------------------------------------------------------------------
-# Mode 1: Event Audit (Stage 3 & 6)
+# Mode 1: Event Audit
 # ---------------------------------------------------------------------------
 
 def run_event_audit() -> None:
-    print("[Stage 3/6] Running Event Audit & ZIP Provenance Check...")
+    print("[Event Audit] Running Event Audit & ZIP Provenance Check...")
     zip_path = ROOT / "outputs" / "objective1_artifacts_live.zip"
     if zip_path.exists():
         with zipfile.ZipFile(zip_path, "r") as zf:
@@ -271,7 +271,7 @@ def run_event_audit() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Mode 2: Calibration & Within-Segment Audit (Stage 4)
+# Mode 2: Calibration & Within-Segment Audit
 # ---------------------------------------------------------------------------
 
 def run_calibration_audit(policy_tag: str) -> None:
@@ -284,7 +284,7 @@ def run_calibration_audit(policy_tag: str) -> None:
         raise ValueError(f"Unsupported --policy '{policy_tag}'. Choose from {list(tag_map)}")
     policy_str, seg_aware, no_swap, w_size = tag_map[policy_tag]
 
-    print(f"[Stage 4] Running Calibration Audit for {policy_tag} (sequential, single-thread)...")
+    print(f"[Calibration Audit] Running Calibration Audit for {policy_tag} (sequential, single-thread)...")
     t0 = time.perf_counter()
 
     preproc_path = ROOT / "outputs" / "checkpoints" / "streaming_preprocessor_ieee_cis.json"
@@ -424,7 +424,7 @@ def _consolidate_calibration_tables() -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Stage 3-4 Pilot Audit Script")
+    parser = argparse.ArgumentParser(description="Event & Calibration Audit Script")
     parser.add_argument("--mode", required=True, choices=["event-audit", "calibration-audit"])
     parser.add_argument("--policy", default="P0", choices=["P0", "P3_noswap", "P3"])
     args = parser.parse_args()
@@ -437,3 +437,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
