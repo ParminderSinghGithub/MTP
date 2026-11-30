@@ -91,6 +91,7 @@ def compute_event_centered_metrics(
     recovery_window: int = 1000,
     recovery_tolerance: float = 0.05,
     filter_segment: Optional[str] = None,
+    warmup_size: int = 0,
 ) -> EventCenteredMetrics:
     """Compute event-centered concept drift metrics from a completed streaming run.
 
@@ -117,7 +118,7 @@ def compute_event_centered_metrics(
     -------
     EventCenteredMetrics
     """
-    t_drift = drift_config.t_drift
+    t_drift = drift_config.t_drift + warmup_size
     regime = drift_config.regime.value if hasattr(drift_config.regime, "value") else str(drift_config.regime)
 
     # 1. Filter records by segment if specified
