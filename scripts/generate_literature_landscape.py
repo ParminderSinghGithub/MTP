@@ -92,7 +92,45 @@ def main() -> None:
     fig.tight_layout()
     fig.savefig(FIGURES_DIR / "fig_literature_landscape.png")
     plt.close(fig)
-    print("Generated literature_comparison_matrix tables and fig_literature_landscape.png.")
+
+    # Figure 2: Visual Literature Taxonomy & Evolution Map (Grouped by Research Stream)
+    fig, ax = plt.subplots(figsize=(11.5, 6.2))
+    family_colors = {
+        "Adaptive Trees": "#1f77b4",
+        "Adaptive Ensembles": "#1f77b4",
+        "Streaming Fraud": "#ff7f0e",
+        "Imbalanced Streams": "#9467bd",
+        "Imbalanced Survey": "#9467bd",
+        "Imbalanced Fraud": "#9467bd",
+        "Temporal Segments": "#8c564b",
+        "Fraud Benchmark": "#7f7f7f",
+        "Cross-Regional": "#17becf",
+        "Segment Isolation": "#2ca02c",
+    }
+    y_pos = np.arange(len(df))[::-1]
+    years = df["Year"].to_numpy()
+    cols = [family_colors.get(f, "#555555") for f in df["Family"]]
+
+    ax.hlines(y_pos, xmin=2008, xmax=years, color=cols, alpha=0.35, linewidth=2.0)
+    ax.scatter(years, y_pos, color=cols, s=110, edgecolors="black", linewidths=0.7, zorder=3)
+
+    for yp, (_, row) in zip(y_pos, df.iterrows()):
+        tag = f"[{row['Family']}]  {row['Method']}  |  {row['Dataset']} ({row['Primary Metric']})"
+        x_txt = row["Year"] + 0.35 if row["Year"] < 2022 else row["Year"] - 0.35
+        ha = "left" if row["Year"] < 2022 else "right"
+        weight = "bold" if row["Family"] == "Segment Isolation" else "normal"
+        ax.text(x_txt, yp, tag, va="center", ha=ha, fontsize=8.0, fontweight=weight)
+
+    ax.set_yticks(y_pos)
+    ax.set_yticklabels(df["Paper"], fontsize=8.5)
+    ax.set_xlim(2007.5, 2027.2)
+    ax.set_xlabel("Publication Year")
+    ax.set_title("Visual Taxonomy & Chronological Map of Existing Streaming Fraud & Concept Drift Literature")
+    ax.grid(axis="x", linestyle="--", alpha=0.4)
+    fig.tight_layout()
+    fig.savefig(FIGURES_DIR / "fig_literature_taxonomy_timeline.png")
+    plt.close(fig)
+    print("Generated literature_comparison_matrix tables, fig_literature_landscape.png, and fig_literature_taxonomy_timeline.png.")
 
 
 if __name__ == "__main__":
