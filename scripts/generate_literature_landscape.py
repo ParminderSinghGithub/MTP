@@ -28,7 +28,7 @@ PAPERS = [
     ("Dal Pozzolo et al. [1]", "Streaming Fraud", 2018, "Sliding-window + delayed feedback", "Private Card Stream", "PR-AUC / Alert Precision", 1, 1, 0, 0, 0, 0, 0),
     ("Cano & Krawczyk (KUE) [4]", "Imbalanced Streams", 2020, "Kappa Updated Ensemble", "Imbalanced Streams", "Kappa / G-Mean", 1, 1, 0, 0, 0, 0, 0),
     ("Song et al. (SEGA) [5]", "Temporal Segments", 2022, "Drift-gradient temporal segments", "Synthetic/Real streams", "Accuracy / Delay", 1, 1, 0, 0, 0, 0, 0),
-    ("Brzezinski et al. [8]", "Imbalanced Survey", 2022, "24 stream learners benchmark", "500+ imbalanced setups", "G-Mean / Kappa / F1", 1, 1, 0, 0, 0, 0, 0),
+    ("Aguiar, Krawczyk & Cano [8]", "Imbalanced Survey", 2024, "24 stream learners benchmark", "515 imbalanced streams", "G-Mean / Kappa / F1", 1, 1, 0, 0, 0, 0, 0),
     ("Jesus et al. (BAF) [9]", "Fraud Benchmark", 2022, "CTGAN dynamic fraud suite", "Bank Account Fraud (1M)", "TPR@5%FPR / Fairness", 0, 1, 0, 0, 0, 0, 0),
     ("Shahapurkar & Patil [10]", "Streaming Fraud", 2023, "XGBoost + 4 drift detectors", "ULB + Twitter", "Accuracy / F1 / AUC", 0, 1, 0, 0, 0, 0, 0),
     ("Li et al. (TKDE) [11]", "Cross-Regional", 2024, "Continual learning transfer", "Regional fraud sets", "AUC / F1", 0, 1, 1, 0, 0, 0, 0),
